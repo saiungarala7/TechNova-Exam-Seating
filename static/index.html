@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101d3a">
+  <title>TechNova | Smart Examination Seating</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div id="toast" class="toast" role="status"></div>
+  <div id="loginGate" class="login-gate hidden">
+    <form id="adminLoginForm" class="login-card">
+      <div class="brand-mark">T</div><p class="eyebrow">TECHNOVA ADMINISTRATION</p>
+      <h1>Welcome back</h1><p class="panel-sub">Sign in to manage examinations and seating arrangements.</p>
+      <label for="loginUsername">Username or email</label><input id="loginUsername" name="username" autocomplete="username" required value="admin">
+      <label for="loginPassword">Password</label><input id="loginPassword" name="password" type="password" autocomplete="current-password" required placeholder="Enter administrator password">
+      <p id="loginError" class="login-error"></p><button class="btn btn-primary" type="submit">Sign in to dashboard</button>
+      <small>Local demo account is documented in README.md.</small>
+    </form>
+  </div>
+
+  <div id="app">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-page="dashboard">
+        <span class="brand-mark">T</span>
+        <span><strong>TechNova</strong><small>EXAM SEATING</small></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav">
+        <button class="nav-link active" data-page="dashboard"><span>▦</span> Dashboard</button>
+        <div class="nav-caption">MANAGEMENT</div>
+        <button class="nav-link" data-page="students"><span>♙</span> Students</button>
+        <button class="nav-link" data-page="exams"><span>▤</span> Examinations</button>
+        <button class="nav-link" data-page="halls"><span>▥</span> Examination Halls</button>
+        <div class="nav-caption">SEATING OPERATIONS</div>
+        <button class="nav-link" data-page="allocation"><span>✣</span> Seat Allocation</button>
+        <button class="nav-link" data-page="seating"><span>▦</span> Seating Arrangement</button>
+        <button class="nav-link" data-page="reports"><span>▥</span> Reports & Analytics</button>
+        <div class="nav-caption">PORTAL</div>
+        <button class="nav-link" data-page="student-portal"><span>♧</span> Student Portal</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><div class="help-icon">✦</div><strong>Need a hand?</strong><p>Explore the demo and test each module.</p><button class="text-button" data-page="student-portal">Open student portal →</button></div>
+        <div class="profile-mini"><div class="avatar">TN</div><div><strong>Administrator</strong><small>Demo workspace</small></div><span class="more">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Toggle menu">☰</button>
+        <div class="crumb"><span>Workspace</span><b>/</b><strong id="pageCrumb">Dashboard</strong></div>
+        <div class="top-actions">
+          <span class="demo-pill"><i></i> DEMO MODE</span>
+          <button class="icon-button" id="notifyBtn" aria-label="Notifications">♧</button>
+          <div class="top-user"><div class="avatar small">TN</div><span>Admin</span></div><button class="text-button" data-logout>Logout</button>
+        </div>
+      </header>
+      <section class="content" id="content"></section>
+      <footer class="footer">© 2026 TechNova · Smart Examination Seating Management <span>Built for HACKOVERFLOW-2K26</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head"><div><p class="eyebrow" id="modalEyebrow">MANAGE RECORD</p><h2 id="modalTitle">Add record</h2></div><button class="icon-button close-modal" aria-label="Close">×</button></div>
+      <form id="recordForm"><div id="modalFields" class="form-grid"></div><div class="modal-actions"><button type="button" class="btn btn-light close-modal">Cancel</button><button type="submit" class="btn btn-primary" id="saveRecord">Save record</button></div></form>
+    </section>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
